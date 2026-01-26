@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Bài tập Product</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+    }
+    h1 {
+      text-align: center;
+    }
+    button {
+      padding: 8px 16px;
+      margin: 10px 0;
+      cursor: pointer;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 15px;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px;
+      text-align: center;
+    }
+    th {
+      background-color: #f2f2f2;
+    }
+    .true {
+      color: green;
+      font-weight: bold;
+    }
+    .false {
+      color: red;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>BÀI TẬP JAVASCRIPT – PRODUCT</h1>
+
+  <button onclick="renderProducts()">Hiển thị danh sách sản phẩm</button>
+  <button onclick="showSummary()">Xem kết quả bài tập</button>
+
+  <div id="content"></div>
+
+ 
+  <script src="baitap.js"></script>
+
+  <script>
+    function renderProducts() {
+      let html = `
+        <h2>Danh sách sản phẩm</h2>
+        <table>
+          <tr>
+            <th>ID</th>
+            <th>Tên</th>
+            <th>Giá</th>
+            <th>Số lượng</th>
+            <th>Danh mục</th>
+            <th>Trạng thái</th>
+          </tr>
+      `;
+
+      for (const p of products) {
+        html += `
+          <tr>
+            <td>${p.id}</td>
+            <td>${p.name}</td>
+            <td>${p.price.toLocaleString()}</td>
+            <td>${p.quantity}</td>
+            <td>${p.category}</td>
+            <td class="${p.isAvailable}">
+              ${p.isAvailable ? "Đang bán" : "Ngừng bán"}
+            </td>
+          </tr>
+        `;
+      }
+
+      html += `</table>`;
+      document.getElementById("content").innerHTML = html;
+    }
+
+    function showSummary() {
+      let html = `
+        <h2>Kết quả bài tập</h2>
+        <p><b>Câu 5:</b> Có sản phẩm > 30 triệu? → ${hasExpensiveProduct()}</p>
+        <p><b>Câu 6:</b> Accessories đang bán? → ${areAccessoriesAvailable()}</p>
+        <p><b>Câu 7:</b> Tổng giá trị kho →
+          ${getTotalInventoryValue().toLocaleString()} VNĐ
+        </p>
+        <p><b>Câu 10:</b> Sản phẩm đang bán & còn hàng:</p>
+        <ul>
+          ${getSellingAndInStockNames().map(n => `<li>${n}</li>`).join("")}
+        </ul>
+      `;
+
+      document.getElementById("content").innerHTML = html;
+    }
+  </script>
+</body>
+</html>
